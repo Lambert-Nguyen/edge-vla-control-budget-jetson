@@ -25,6 +25,9 @@
 #                  camera straight into a USB 3 port on the Jetson, not a hub: `check` should
 #                  show 5000M for it, not 480M
 #   CAM_W, CAM_H, CAM_FPS   camera mode (default 640x480 at 30)
+#   CAM1_W, CAM1_H size of CAM1 only (default CAM_W x CAM_H). The Brio crops 640x480
+#                  from its 16:9 sensor. 640x360 is 16:9 and shows about a third more
+#                  width. The Brio has no 60 fps mode at 640x360, so also set CAM1_FPS=30
 #   CAM1_FPS       frame rate of CAM1 only (default 60, in MJPG). Our Brio gives about 88%
 #                  of the rate it is set to: about 26 fps when set to 30, and about 54 when
 #                  set to 60. At 60 a new frame is always ready for each 30 Hz step. Set
@@ -87,6 +90,8 @@ LEADER_ID="${LEADER_ID:-lab_leader}"
 CAM_W="${CAM_W:-640}"
 CAM_H="${CAM_H:-480}"
 CAM_FPS="${CAM_FPS:-30}"
+CAM1_W="${CAM1_W:-$CAM_W}"
+CAM1_H="${CAM1_H:-$CAM_H}"
 CAM1_FPS="${CAM1_FPS:-60}"
 FPS="${FPS:-30}"
 TASK="${TASK:-Pick up the cube and put it in the box.}"
@@ -107,7 +112,9 @@ leader=(--teleop.type=so101_leader --teleop.port="$LEADER_PORT" --teleop.id="$LE
 cameras() {  # the --robot.cameras argument, from CAM1 and CAM2
   [ -n "${CAM1:-}" ] || die "Set CAM1 to a camera, e.g. CAM1=/dev/v4l/by-id/...-video-index0. See: $0 check"
   # MJPG, because the Brio sends 640x480 above 30 fps only in MJPG.
-  local spec="camera1: {type: opencv, index_or_path: $CAM1, width: $CAM_W, height: $CAM_H, fps: $CAM1_FPS, fourcc: MJPG}"
+  # warmup_s 3, because the Brio takes about 1.15 s to send its first frame.
+  # lerobot waits only 1 s by default, so connect() fails.
+  local spec="camera1: {type: opencv, index_or_path: $CAM1, width: $CAM1_W, height: $CAM1_H, fps: $CAM1_FPS, fourcc: MJPG, warmup_s: 3}"
   if [ -n "${CAM2:-}" ]; then
     spec="$spec, camera2: {type: opencv, index_or_path: $CAM2, width: $CAM_W, height: $CAM_H, fps: $CAM_FPS}"
   fi
