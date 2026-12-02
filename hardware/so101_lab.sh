@@ -37,6 +37,9 @@
 #   TASK           the instruction, the same for every demo and for the policy
 #   EPISODE_S      seconds per episode (default 20), RESET_S between them (default 10)
 #   MAX_STEP       largest joint move per step when a policy drives, in degrees (default 3)
+#   POLICY_EPISODES  attempts in one policy run (default 1). The policy starts fresh each time
+#   POLICY_RESET_S   seconds between attempts to put the scene back (default 5). The arm
+#                  holds its pose during this time, because no actions are sent
 #   SAFETY         safety config of the follower (default configs/safety/FOLLOWER_ID.yaml).
 #                  A policy drives the arm only through the safety layer, the robot type
 #                  so101_safe_follower. MAX_STEP overrides its max_step_deg. Install the layer
@@ -98,6 +101,8 @@ TASK="${TASK:-Pick up the cube and put it in the box.}"
 EPISODE_S="${EPISODE_S:-20}"
 RESET_S="${RESET_S:-10}"
 MAX_STEP="${MAX_STEP:-3}"
+POLICY_EPISODES="${POLICY_EPISODES:-1}"
+POLICY_RESET_S="${POLICY_RESET_S:-5}"
 STEPS="${STEPS:-}"
 DATA="$HOME/.cache/huggingface/lerobot/local"
 SAFETY="${SAFETY:-$REPO/configs/safety/$FOLLOWER_ID.yaml}"
@@ -290,7 +295,7 @@ PYEOF
     [ -f "$SAFETY" ] || die "No safety config $SAFETY. Set SAFETY, or copy one in configs/safety/."
     "$BIN/python" -c "import lerobot_robot_so101_safe" 2>/dev/null \
       || die "The safety layer is not installed: $BIN/pip install -e $REPO/hardware/lerobot_robot_so101_safe"
-    say "Policy $policy drives the follower for ${EPISODE_S}s: \"$TASK\""
+    say "Policy $policy drives the follower: $POLICY_EPISODES attempt(s) of ${EPISODE_S}s, ${POLICY_RESET_S}s to reset between them: \"$TASK\""
     say "Safety layer: $SAFETY. Pass the E-8 bench test (hardware/safety_test.py) on this arm first."
     say "Joints are capped at ${MAX_STEP} degrees per step. Loading takes about 15 s."
     say "Clear the table around the arm. To stop it at once, unplug the follower's power supply."
@@ -301,7 +306,7 @@ PYEOF
       --robot.log_dir="$REPO/logs/safety" --robot.run_name="$name" "$(cameras)" \
       --policy.path="$policy" --policy.device=cuda ${STEPS:+--policy.num_steps="$STEPS"} \
       --dataset.repo_id="local/$name" --dataset.single_task="$TASK" --dataset.fps="$FPS" \
-      --dataset.num_episodes=1 --dataset.episode_time_s="$EPISODE_S" --dataset.reset_time_s=5 \
+      --dataset.num_episodes="$POLICY_EPISODES" --dataset.episode_time_s="$EPISODE_S" --dataset.reset_time_s="$POLICY_RESET_S" \
       --dataset.push_to_hub=false --play_sounds=false
     ;;
   rest-pose)
