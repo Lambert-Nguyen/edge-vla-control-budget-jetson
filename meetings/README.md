@@ -27,12 +27,16 @@ Team-only meetings are informal discussions held in person, by text and in the t
 | 2026-11-04 | Team | Not recorded | Own SO-ARM101 Pro kit received and calibrated; James has the camera. Follow-ups cover live-camera/async integration, the kit's safety profile and the Hy-VLA/RoboTwin baseline | [notes](2026-11-04-team.md) |
 | 2026-11-11 | Team | Not recorded | Draft, not yet confirmed. Checkpoint for the November 4 items: none was in the repository yet, so M3 was at risk. Items carried forward to November 15 | [notes](2026-11-11-team.md) |
 | 2026-11-18 | Team | Not recorded | Draft, not yet confirmed. SO-101 MuJoCo simulator opened as PR #11. M3 missed on November 15; S5 carry-over and S6 tasks assigned | [notes](2026-11-18-team.md) |
+| 2026-11-25 | Team | Not recorded | Retrospective draft. Hy-VLA Jetson handoff, simulator joint-map/seed fixes, and RoboTwin and safety review follow-ups | [notes](2026-11-25-team.md) |
+| 2026-12-02 | Team | Not recorded | Retrospective draft. Brio capture setup used for 50 `block_box` demos, task-specific safety profile, and configurable policy attempts and resets | [notes](2026-12-02-team.md) |
 
 The October 14 and October 22 records were reconstructed on October 24 using the team's recap, repository evidence and *Project Workbook - Workbook I* (dated October 1), especially Chapters 3–5 and 8–9. Workbook targets are plans, not proof of completion. Proposed follow-up deadlines are labeled in each note. The October 22 lab session replaced that week's Wednesday meeting; it is not an advisor meeting.
 
 The October 28 and November 4 notes were reconstructed on November 7 using the confirmed Wednesday team schedule, the sources below and the team's confirmation that its own arm arrived and was calibrated and James has the camera. Meeting times and modes were not supplied. Completed work is distinguished from planned specifications; unreported software/test outcomes remain unconfirmed. No advisor meeting is inferred from a team meeting or document date.
 
 The November 11 and November 18 notes are drafts, reconstructed on November 21 from the Wednesday schedule and dated repository history. The team has not yet confirmed that these meetings were held, so their discussion sections are left open. Work counts as done only with a commit or PR date; work done but not yet committed does not show up.
+
+The November 25 and December 2 drafts were reconstructed on December 4 from commit and merge history. Meeting occurrence, attendance and discussion still need confirmation. Each note records when changes were committed and when they merged.
 
 ## Sources for the October 28 and November 4 notes
 
