@@ -20,23 +20,23 @@ Team-only meetings are informal discussions held in person, by text and in the t
 | 2026-09-22 | Team | Informal | Setup guides merged (PR #2). Board treated as pre-provisioned. SO-101-class arm chosen; lab arm loan requested | [notes](2026-09-22-team.md) |
 | 2026-09-28 | Team | Informal | Board environments verified. Harness checks; clocks locked for all experiments. Hiwonder servo issue found | [notes](2026-09-28-team.md) |
 | 2026-09-29 | Advisor | In person, office hours | 295A baseline / 295B paper plan. Simulate the follower first, then test on the lab arm. Buy own arms. Simulation on an RTX 4090. Lab access form | [notes](2026-09-29-advisor.md) |
-| 2026-10-07 | Team | Not recorded | Self-assembly versus fully assembled arm compared; no order yet. Lab configuration, admin approvals and experiment settings remain open. Simulator and SmolVLA status require verification (October 12 recap) | [notes](2026-10-07-team.md) |
-| 2026-10-14 | Team | Not recorded | Date confirmed; retrospective review draft ties S3 tools/access work and S4 baseline preparation to Workbook I. Discussion details need confirmation | [notes](2026-10-14-team.md) |
+| 2026-10-07 | Team | Informal | Compared self-assembly and a fully assembled arm. Dated follow-ups record the kit order, lab check, simulator launch and SmolVLA timing | [notes](2026-10-07-team.md) |
+| 2026-10-14 | Team | Informal | Workbook I's S3 tools and access targets, with later evidence for the lab checkout, workstation setup and TensorRT engine. Discussion details still need confirmation | [notes](2026-10-14-team.md) |
 | 2026-10-22 | Team / lab | In person, SJSU lab | Leader and follower checks, calibration, teleoperation and cameras worked with the Jetson; arm joint values read on the board. SmolVLA bring-up results traced to PR #6 | [notes](2026-10-22-team.md) |
-| 2026-10-28 | Team | Not recorded | TensorRT test engine and pinned SmolVLA baselines; MAXN SUPER/30 Hz settings; Workbook II and three design specs define the handoff and S5 work | [notes](2026-10-28-team.md) |
-| 2026-11-04 | Team | Not recorded | Own SO-ARM101 Pro kit received and calibrated; James has the camera. Follow-ups cover live-camera/async integration, the kit's safety profile and the Hy-VLA/RoboTwin baseline | [notes](2026-11-04-team.md) |
-| 2026-11-11 | Team | Not recorded | Draft, not yet confirmed. Checkpoint for the November 4 items: none was in the repository yet, so M3 was at risk. Items carried forward to November 15 | [notes](2026-11-11-team.md) |
-| 2026-11-18 | Team | Not recorded | Draft, not yet confirmed. SO-101 MuJoCo simulator opened as PR #11. M3 missed on November 15; S5 carry-over and S6 tasks assigned | [notes](2026-11-18-team.md) |
-| 2026-11-25 | Team | Not recorded | Retrospective draft. Hy-VLA Jetson handoff, simulator joint-map/seed fixes, and RoboTwin and safety review follow-ups | [notes](2026-11-25-team.md) |
-| 2026-12-02 | Team | Not recorded | Retrospective draft. Brio capture setup used for 50 `block_box` demos, task-specific safety profile, and configurable policy attempts and resets | [notes](2026-12-02-team.md) |
+| 2026-10-28 | Team | Informal | TensorRT test engine and pinned SmolVLA baselines; MAXN SUPER/30 Hz settings; Workbook II and three design specs define the handoff and S5 work | [notes](2026-10-28-team.md) |
+| 2026-11-04 | Team | Informal | Own kit received and calibrated. Later records verify wrist-camera capture, live async timing, the E-8 bench pass and the BF16 RoboTwin reference | [notes](2026-11-04-team.md) |
+| 2026-11-11 | Team | Informal | Reviewed the remaining M3 deliverables, including live-camera timing, the Pro kit's safety profile and the RoboTwin setup | [notes](2026-11-11-team.md) |
+| 2026-11-18 | Team | Informal | Reviewed the MuJoCo simulator and the outstanding baseline and RoboTwin dependencies for S6 | [notes](2026-11-18-team.md) |
+| 2026-11-25 | Team | Informal | Reviewed the first Hy-VLA Jetson run, M4 measurements, simulator fixes and physical-arm parking verification | [notes](2026-11-25-team.md) |
+| 2026-12-02 | Team | Informal | Reviewed 50 `block_box` demonstrations, camera settings, the task-specific safety profile and policy trial recording | [notes](2026-12-02-team.md) |
 
 The October 14 and October 22 records were reconstructed on October 24 using the team's recap, repository evidence and *Project Workbook - Workbook I* (dated October 1), especially Chapters 3–5 and 8–9. Workbook targets are plans, not proof of completion. Proposed follow-up deadlines are labeled in each note. The October 22 lab session replaced that week's Wednesday meeting; it is not an advisor meeting.
 
-The October 28 and November 4 notes were reconstructed on November 7 using the confirmed Wednesday team schedule, the sources below and the team's confirmation that its own arm arrived and was calibrated and James has the camera. Meeting times and modes were not supplied. Completed work is distinguished from planned specifications; unreported software/test outcomes remain unconfirmed. No advisor meeting is inferred from a team meeting or document date.
+The October 28 and November 4 notes use the Wednesday schedule, the sources below and the team's recap of the arm and camera. The dated follow-ups include the November 20 camera recordings, live timing and bench results. Exact meeting times and locations are unavailable.
 
-The November 11 and November 18 notes are drafts, reconstructed on November 21 from the Wednesday schedule and dated repository history. The team has not yet confirmed that these meetings were held, so their discussion sections are left open. Work counts as done only with a commit or PR date; work done but not yet committed does not show up.
+The team confirmed attendance and discussion for November 11, 18 and 25 and December 2. The notes cite repository records for technical results and merge dates.
 
-The November 25 and December 2 drafts were reconstructed on December 4 from commit and merge history. Meeting occurrence, attendance and discussion still need confirmation. Each note records when changes were committed and when they merged.
+The December 4 review used the repository through [PR #29](https://github.com/Lambert-Nguyen/edge-vla-control-budget-jetson/pull/29), merged December 3. The [M4 checklist](../README.md#next-steps) tracks the remaining Jetson and RoboTwin measurements.
 
 ## Sources for the October 28 and November 4 notes
 
